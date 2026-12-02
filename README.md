@@ -59,7 +59,3 @@ CSV IDs must be unique and have a header. Account flags use `true` or `false`. B
 The [sample report](sample-reports/lifecycle.json) has 28 fictional employees, 29 accounts and 11 findings. `--employees`, `--accounts`, `--policy` and `--output` override input and output paths. The default output is `output/lifecycle.json`. Reports include employee and account IDs for remediation routing. Names remain in the source CSV.
 
 This is a snapshot audit of entitlement exports. The policy defines the allowed set, so missing grants do not produce a finding. Group expansion, access exceptions, service identities and conflicts across multiple accounts require additional policy and source data. Findings can support access certification and remediation tickets. The tool performs no account changes.
-
-## Development disclosure
-
-OpenAI Codex assisted with implementation, documentation, and test development. Verification used synthetic data and local test doubles.
