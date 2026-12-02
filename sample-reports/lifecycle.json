@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "inventory": {
+    "employees": 28,
+    "accounts": 29,
+    "enabled": 28
+  },
+  "severity_counts": {
+    "critical": 3,
+    "high": 4,
+    "medium": 4
+  },
+  "findings": [
+    {
+      "control": "PRIVILEGED_MFA_MISSING",
+      "severity": "critical",
+      "account_id": "acct-003",
+      "employee_id": "E003",
+      "evidence": {
+        "privileged_entitlements": [
+          "directory:reset"
+        ]
+      },
+      "remediation": "Enforce approved MFA before restoring privileged access."
+    },
+    {
+      "control": "PRIVILEGED_MFA_MISSING",
+      "severity": "critical",
+      "account_id": "acct-005",
+      "employee_id": "E005",
+      "evidence": {
+        "privileged_entitlements": [
+          "cloud:admin"
+        ]
+      },
+      "remediation": "Enforce approved MFA before restoring privileged access."
+    },
+    {
+      "control": "PRIVILEGED_MFA_MISSING",
+      "severity": "critical",
+      "account_id": "acct-unlinked",
+      "employee_id": null,
+      "evidence": {
+        "privileged_entitlements": [
+          "cloud:admin"
+        ]
+      },
+      "remediation": "Enforce approved MFA before restoring privileged access."
+    },
+    {
+      "control": "SEPARATION_OF_DUTIES",
+      "severity": "high",
+      "account_id": "acct-001",
+      "employee_id": "E001",
+      "evidence": {
+        "rule": "invoice-creation-and-approval",
+        "entitlements": [
+          "invoice:approve",
+          "invoice:create"
+        ]
+      },
+      "remediation": "Split conflicting duties or route through exception review."
+    },
+    {
+      "control": "SEPARATION_OF_DUTIES",
+      "severity": "high",
+      "account_id": "acct-004",
+      "employee_id": "E004",
+      "evidence": {
+        "rule": "deployment-request-and-approval",
+        "entitlements": [
+          "deploy:approve",
+          "deploy:request"
+        ]
+      },
+      "remediation": "Split conflicting duties or route through exception review."
+    },
+    {
+      "control": "ORPHANED_ACCOUNT",
+      "severity": "high",
+      "account_id": "acct-006",
+      "employee_id": "E006",
+      "evidence": {
+        "reason": "owner_terminated"
+      },
+      "remediation": "Verify ownership and disable unauthorized access."
+    },
+    {
+      "control": "ORPHANED_ACCOUNT",
+      "severity": "high",
+      "account_id": "acct-unlinked",
+      "employee_id": null,
+      "evidence": {
+        "reason": "owner_missing"
+      },
+      "remediation": "Verify ownership and disable unauthorized access."
+    },
+    {
+      "control": "PRIVILEGE_CREEP",
+      "severity": "medium",
+      "account_id": "acct-001",
+      "employee_id": "E001",
+      "evidence": {
+        "role": "FinanceAnalyst",
+        "unexpected": [
+          "invoice:approve"
+        ]
+      },
+      "remediation": "Review exceptions and revoke unauthorized grants."
+    },
+    {
+      "control": "PRIVILEGE_CREEP",
+      "severity": "medium",
+      "account_id": "acct-004",
+      "employee_id": "E004",
+      "evidence": {
+        "role": "Engineer",
+        "unexpected": [
+          "deploy:approve"
+        ]
+      },
+      "remediation": "Review exceptions and revoke unauthorized grants."
+    },
+    {
+      "control": "PRIVILEGE_CREEP",
+      "severity": "medium",
+      "account_id": "acct-007",
+      "employee_id": "E007",
+      "evidence": {
+        "role": "FinanceAnalyst",
+        "unexpected": [
+          "hr:read"
+        ]
+      },
+      "remediation": "Review exceptions and revoke unauthorized grants."
+    },
+    {
+      "control": "UNMAPPED_ROLE",
+      "severity": "medium",
+      "account_id": "acct-008",
+      "employee_id": "E008",
+      "evidence": {
+        "role": "ProcurementSpecialist"
+      },
+      "remediation": "Map the role to an approved entitlement baseline."
+    }
+  ]
+}

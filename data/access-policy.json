@@ -1,0 +1,44 @@
+{
+  "roles": {
+    "FinanceAnalyst": [
+      "invoice:read",
+      "invoice:create"
+    ],
+    "FinanceApprover": [
+      "invoice:read",
+      "invoice:approve"
+    ],
+    "Helpdesk": [
+      "ticket:read",
+      "ticket:update",
+      "directory:reset"
+    ],
+    "Engineer": [
+      "repo:read",
+      "deploy:request"
+    ],
+    "PlatformAdmin": [
+      "repo:read",
+      "cloud:admin"
+    ],
+    "PeopleOps": [
+      "hr:read",
+      "hr:update"
+    ]
+  },
+  "privileged": [
+    "cloud:admin",
+    "directory:reset",
+    "hr:update"
+  ],
+  "conflicts": {
+    "invoice-creation-and-approval": [
+      "invoice:create",
+      "invoice:approve"
+    ],
+    "deployment-request-and-approval": [
+      "deploy:request",
+      "deploy:approve"
+    ]
+  }
+}
